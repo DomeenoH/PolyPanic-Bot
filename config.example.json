@@ -1,0 +1,62 @@
+{
+  "mode": "both",
+  
+  "polymarket": {
+    "wsUrl": "wss://ws-subscriptions-clob.polymarket.com/ws/market",
+    "assetIds": [
+      "YOUR_ASSET_ID_1",
+      "YOUR_ASSET_ID_2"
+    ],
+    "reconnectInterval": 5000,
+    "maxReconnectAttempts": 10
+  },
+  
+  "binance": {
+    "wsUrl": "wss://fstream.binance.com/ws/btcusdt@aggTrade",
+    "symbol": "BTCUSDT",
+    "reconnectInterval": 5000,
+    "maxReconnectAttempts": 10
+  },
+  
+  "strategy": {
+    "panicWindowMs": 3000,
+    "panicThreshold": 15,
+    "minDropAmount": 0.05,
+    "hedgeThreshold": 0.98,
+    "maxHoldTime": 300000,
+    "cooldownMs": 5000
+  },
+  
+  "risk": {
+    "windowSize": 3000,
+    "maxBinanceVolatility": 1.0,
+    "maxDataLatency": 2000
+  },
+  
+  "order": {
+    "initialBalance": 10000,
+    "maxPositionSize": 100,
+    "maxOpenPositions": 5
+  },
+  
+  "recorder": {
+    "dbPath": "./data/polypanic.db",
+    "maxFileSize": 1073741824,
+    "flushInterval": 1000,
+    "batchSize": 100
+  },
+  
+  "telegram": {
+    "botToken": "YOUR_BOT_TOKEN",
+    "chatId": "YOUR_CHAT_ID",
+    "enabled": false,
+    "maxRetries": 3,
+    "retryDelay": 1000
+  },
+  
+  "logger": {
+    "level": "INFO",
+    "jsonFormat": false,
+    "includeTimestamp": true
+  }
+}

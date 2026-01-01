@@ -1,0 +1,40 @@
+{
+  "name": "poly-panic",
+  "version": "1.0.0",
+  "description": "Polymarket 自动化套利/做市机器人原型",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "start": "bun run src/index.ts",
+    "gui": "bun run src/server.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "ws": "^8.16.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.9",
+    "@types/bun": "^1.1.0",
+    "@types/ws": "^8.5.10",
+    "fast-check": "^3.15.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.3.0",
+    "@vitest/coverage-v8": "^1.3.0"
+  },
+  "keywords": [
+    "polymarket",
+    "arbitrage",
+    "trading-bot",
+    "defi"
+  ],
+  "author": "",
+  "license": "MIT"
+}

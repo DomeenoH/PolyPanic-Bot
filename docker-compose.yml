@@ -1,0 +1,94 @@
+# PolyPanic Bot - Docker Compose 配置
+# 支持数据卷持久化和环境变量配置
+
+version: '3.8'
+
+services:
+  polypanic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: polypanic-bot
+    restart: unless-stopped
+    
+    # 环境变量配置
+    environment:
+      # 运行模式
+      - APP_MODE=${APP_MODE:-both}
+      
+      # Polymarket 配置
+      - POLYMARKET_WS_URL=${POLYMARKET_WS_URL:-wss://ws-subscriptions-clob.polymarket.com/ws/market}
+      - POLYMARKET_ASSET_IDS=${POLYMARKET_ASSET_IDS:-}
+      
+      # Binance 配置
+      - BINANCE_WS_URL=${BINANCE_WS_URL:-wss://fstream.binance.com/ws/btcusdt@aggTrade}
+      - BINANCE_SYMBOL=${BINANCE_SYMBOL:-BTCUSDT}
+      
+      # 策略参数
+      - STRATEGY_PANIC_WINDOW_MS=${STRATEGY_PANIC_WINDOW_MS:-3000}
+      - STRATEGY_PANIC_THRESHOLD=${STRATEGY_PANIC_THRESHOLD:-15}
+      - STRATEGY_MIN_DROP_AMOUNT=${STRATEGY_MIN_DROP_AMOUNT:-0.05}
+      - STRATEGY_HEDGE_THRESHOLD=${STRATEGY_HEDGE_THRESHOLD:-0.98}
+      - STRATEGY_MAX_HOLD_TIME=${STRATEGY_MAX_HOLD_TIME:-300000}
+      - STRATEGY_COOLDOWN_MS=${STRATEGY_COOLDOWN_MS:-5000}
+      
+      # 风控参数
+      - RISK_WINDOW_SIZE=${RISK_WINDOW_SIZE:-3000}
+      - RISK_MAX_BINANCE_VOLATILITY=${RISK_MAX_BINANCE_VOLATILITY:-1.0}
+      - RISK_MAX_DATA_LATENCY=${RISK_MAX_DATA_LATENCY:-2000}
+      
+      # 订单管理
+      - ORDER_INITIAL_BALANCE=${ORDER_INITIAL_BALANCE:-10000}
+      - ORDER_MAX_POSITION_SIZE=${ORDER_MAX_POSITION_SIZE:-100}
+      - ORDER_MAX_OPEN_POSITIONS=${ORDER_MAX_OPEN_POSITIONS:-5}
+      
+      # 数据记录 (容器内路径)
+      - RECORDER_DB_PATH=/app/data/polypanic.db
+      - RECORDER_MAX_FILE_SIZE=${RECORDER_MAX_FILE_SIZE:-1073741824}
+      - RECORDER_FLUSH_INTERVAL=${RECORDER_FLUSH_INTERVAL:-1000}
+      - RECORDER_BATCH_SIZE=${RECORDER_BATCH_SIZE:-100}
+      
+      # Telegram 通知
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - TELEGRAM_ENABLED=${TELEGRAM_ENABLED:-false}
+      
+      # 日志配置
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_JSON_FORMAT=${LOG_JSON_FORMAT:-false}
+    
+    # 数据卷持久化
+    volumes:
+      - polypanic-data:/app/data
+      - ./config.json:/app/config.json:ro
+    
+    # 网络配置
+    networks:
+      - polypanic-network
+    
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    
+    # 日志配置
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# 命名卷
+volumes:
+  polypanic-data:
+    driver: local
+
+# 网络
+networks:
+  polypanic-network:
+    driver: bridge
